@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Location Tracker & Navigator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="map.css">
+    <script src="map.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>Live Location Tracker & Navigator</h1>
+        <div class="controls">
+            <div class="input-group">
+                <label for="latInput">Lat:</label>
+                <input type="number" id="latInput" placeholder="0.0000" step="any" aria-label="Latitude">
+                <label for="lngInput">Lng:</label>
+                <input type="number" id="lngInput" placeholder="0.0000" step="any" aria-label="Longitude">
+                <button class="btn" id="addMarkerBtn" aria-label="Add marker at specified coordinates">Add Marker</button>
+            </div>
+            <div class="action-buttons">
+                <button class="btn navigation" id="startNavBtn" disabled aria-label="Start navigation between markers">Start Navigation</button>
+                <button class="btn" id="getCurrentLocationBtn" aria-label="Get your current location">My Location</button>
+                <button class="btn danger" id="resetBtn" aria-label="Reset all markers and routes">Reset All</button>
+            </div>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">
+            Click "Allow" to share your location for live tracking
+        </div>
+    </div>
+    
+    <div class="map-container">
+        <div class="info-panel" id="infoPanel">
+            <h3>Location Info</h3>
+            <p><span class="live-indicator"></span>Waiting for location access...</p>
+        </div>
+        
+        <div class="controls-panel" id="controlsPanel">
+            <div class="panel-header">
+                <h4>Map Controls</h4>
+                <button class="panel-toggle" id="panelToggle" aria-label="Toggle controls panel">−</button>
+            </div>
+            <div class="panel-content" id="panelContent">
+                <div class="control-item">
+                    <label for="trackingMode">Tracking:</label>
+                    <select id="trackingMode">
+                        <option value="auto">Auto Follow</option>
+                        <option value="manual">Manual</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <button class="btn small" id="centerMapBtn">Center on Me</button>
+                </div>
+                <div class="control-item">
+                    <button class="btn small" id="shareLocationBtn">Share Location</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="map" role="application" aria-label="Interactive map"></div>
+        
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Getting your location...</p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
